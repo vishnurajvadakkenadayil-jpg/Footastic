@@ -37,7 +37,7 @@ export default function ScanWorkflow() {
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
   const [measurements, setMeasurements] = useState<FootMeasurements | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
-  const [aiSummary, setAiSummary] = useState<string>("");
+  const [stylistSummary, setStylistSummary] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
 
@@ -140,10 +140,10 @@ export default function ScanWorkflow() {
           imageURL: p.imageURL
         }))
       });
-      setAiSummary(summary);
+      setStylistSummary(summary);
     } catch (e) {
-      console.error("AI Summary generation failed", e);
-      setAiSummary("We've curated these perfect matches based on your unique profile!");
+      console.error("Summary generation failed", e);
+      setStylistSummary("We've curated these perfect matches based on your unique profile!");
     } finally {
       setIsLoading(false);
     }
@@ -169,7 +169,7 @@ export default function ScanWorkflow() {
             Foot<span className="text-primary">astic</span>
           </h1>
           <p className="text-muted-foreground text-sm font-bold uppercase tracking-widest opacity-80">
-            Professional AI Vision Scale
+            Professional Precision Scale
           </p>
         </header>
 
@@ -264,7 +264,7 @@ export default function ScanWorkflow() {
                       <Info className="w-5 h-5 text-secondary shrink-0" />
                     </div>
                     <p className="text-xs text-secondary-foreground/80 font-bold leading-relaxed">
-                      Pro Tip: Place an <span className="text-secondary font-black">A4 sheet</span> under your foot. Our AI uses it to auto-calibrate dimensions for mm-perfect accuracy.
+                      Pro Tip: Place an <span className="text-secondary font-black">A4 sheet</span> under your foot. Our system uses it to auto-calibrate dimensions for mm-perfect accuracy.
                     </p>
                   </div>
 
@@ -293,9 +293,9 @@ export default function ScanWorkflow() {
               </div>
               
               <div className="space-y-4">
-                <h2 className="text-3xl font-black tracking-tighter leading-none">Running AI Analytics...</h2>
+                <h2 className="text-3xl font-black tracking-tighter leading-none">Running Advanced Analytics...</h2>
                 <p className="text-muted-foreground font-bold max-w-[280px] mx-auto leading-relaxed opacity-70">
-                  Our neural network is mapping 36 key contact points to determine your exact contour.
+                  Our vision engine is mapping 36 key contact points to determine your exact contour.
                 </p>
               </div>
               
@@ -475,7 +475,7 @@ export default function ScanWorkflow() {
                 </div>
               ) : (
                 <>
-                  {/* AI Verdict Premium Card */}
+                  {/* Verdict Premium Card */}
                   <Card className="border-none bg-gradient-to-br from-[#4F46E5] via-[#7C3AED] to-[#DB2777] text-white shadow-[0_25px_60px_rgba(124,58,237,0.3)] overflow-hidden relative group rounded-[2.5rem]">
                     <div className="absolute top-0 right-0 p-10 opacity-10 group-hover:opacity-20 transition-all duration-1000 group-hover:rotate-45">
                       <Footprints className="w-40 h-40" />
@@ -485,10 +485,10 @@ export default function ScanWorkflow() {
                         <div className="bg-white/20 p-3 rounded-2xl backdrop-blur-md shadow-inner">
                           <Sparkles className="w-6 h-6" />
                         </div>
-                        <h3 className="font-black text-2xl tracking-tighter">AI Stylist Verdict</h3>
+                        <h3 className="font-black text-2xl tracking-tighter">Expert Stylist Verdict</h3>
                       </div>
                       <p className="text-base font-bold leading-relaxed opacity-95 text-white/90">
-                        {aiSummary}
+                        {stylistSummary}
                       </p>
                     </CardContent>
                   </Card>
