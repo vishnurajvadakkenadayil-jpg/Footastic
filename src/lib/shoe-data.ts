@@ -22,7 +22,7 @@ const getMarketplaceLink = (store: 'Amazon' | 'Flipkart' | 'Myntra', brand: stri
   const query = encodeURIComponent(`${brand} ${name}`);
   if (store === 'Amazon') return `https://www.amazon.in/s?k=${query}`;
   if (store === 'Flipkart') return `https://www.flipkart.com/search?q=${query}`;
-  if (store === 'Myntra') return `https://www.myntra.com/${brand.toLowerCase()}-${name.toLowerCase().replace(/\s+/g, '-')}`;
+  if (store === 'Myntra') return `https://www.myntra.com/search?q=${query}`;
   return '#';
 };
 
@@ -37,7 +37,7 @@ export const MOCK_PRODUCTS: Product[] = [
     availableSizes: ['7', '8', '9', '10', '11', '41', '42', '43', '44'],
     price: 12995,
     imageURL: getPlaceHolder('shoe-nike-air'),
-    imageHint: 'nike air max black',
+    imageHint: getHint('shoe-nike-air'),
     productURL: getMarketplaceLink('Amazon', 'Nike', 'Air Max 270'),
     storeName: 'Amazon',
   },
@@ -49,8 +49,8 @@ export const MOCK_PRODUCTS: Product[] = [
     color: 'White',
     availableSizes: ['6', '7', '8', '9', '10', '40', '41', '42', '43'],
     price: 5695,
-    imageURL: 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&q=80&w=600&h=600',
-    imageHint: 'white nike sneakers',
+    imageURL: getPlaceHolder('shoe-nike-vision'),
+    imageHint: getHint('shoe-nike-vision'),
     productURL: getMarketplaceLink('Myntra', 'Nike', 'Court Vision Low'),
     storeName: 'Myntra',
   },
@@ -64,7 +64,7 @@ export const MOCK_PRODUCTS: Product[] = [
     availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
     price: 18999,
     imageURL: getPlaceHolder('shoe-adidas-ultra'),
-    imageHint: 'adidas ultraboost white',
+    imageHint: getHint('shoe-adidas-ultra'),
     productURL: getMarketplaceLink('Amazon', 'Adidas', 'Ultraboost Light'),
     storeName: 'Amazon',
   },
@@ -76,8 +76,8 @@ export const MOCK_PRODUCTS: Product[] = [
     color: 'White',
     availableSizes: ['6', '7', '8', '9', '40', '41', '42'],
     price: 8999,
-    imageURL: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=600&h=600',
-    imageHint: 'adidas stan smith',
+    imageURL: getPlaceHolder('shoe-adidas-stan'),
+    imageHint: getHint('shoe-adidas-stan'),
     productURL: getMarketplaceLink('Flipkart', 'Adidas', 'Stan Smith'),
     storeName: 'Flipkart',
   },
@@ -90,8 +90,8 @@ export const MOCK_PRODUCTS: Product[] = [
     color: 'Blue',
     availableSizes: ['8', '9', '10', '42', '43'],
     price: 6999,
-    imageURL: getPlaceHolder('shoe-puma-sneaker'),
-    imageHint: 'blue puma suede',
+    imageURL: getPlaceHolder('shoe-puma-classic'),
+    imageHint: getHint('shoe-puma-classic'),
     productURL: getMarketplaceLink('Amazon', 'Puma', 'Suede Classic'),
     storeName: 'Amazon',
   },
@@ -104,8 +104,8 @@ export const MOCK_PRODUCTS: Product[] = [
     color: 'White',
     availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
     price: 7599,
-    imageURL: 'https://images.unsplash.com/photo-1512374382149-4332c6c021f1?auto=format&fit=crop&q=80&w=600&h=600',
-    imageHint: 'reebok club c',
+    imageURL: getPlaceHolder('shoe-reebok-club'),
+    imageHint: getHint('shoe-reebok-club'),
     productURL: getMarketplaceLink('Myntra', 'Reebok', 'Club C 85'),
     storeName: 'Myntra',
   },
@@ -118,8 +118,8 @@ export const MOCK_PRODUCTS: Product[] = [
     color: 'Blue',
     availableSizes: ['6', '7', '8', '9', '10', '40', '41', '42', '43'],
     price: 1499,
-    imageURL: getPlaceHolder('shoe-casual-grey'),
-    imageHint: 'blue sports shoe',
+    imageURL: getPlaceHolder('shoe-casual-walking'),
+    imageHint: getHint('shoe-casual-walking'),
     productURL: getMarketplaceLink('Amazon', 'Sparx', 'SM-651'),
     storeName: 'Amazon',
   },
@@ -132,7 +132,7 @@ export const MOCK_PRODUCTS: Product[] = [
     availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
     price: 2499,
     imageURL: getPlaceHolder('shoe-formal-brown'),
-    imageHint: 'brown leather derby',
+    imageHint: getHint('shoe-formal-brown'),
     productURL: getMarketplaceLink('Flipkart', 'Bata', 'Formal Derby'),
     storeName: 'Flipkart',
   }
@@ -164,14 +164,13 @@ export const filterProducts = (
     return matchesSize && matchesBrand && matchesType && matchesColor && matchesPrice;
   });
 
-  // Ensure at least 5 results by relaxing constraints (starting with size which is critical)
+  // Ensure at least 5 results by relaxing constraints
   if (filtered.length < 5) {
     const extra = MOCK_PRODUCTS.filter(p => 
       p.availableSizes.includes(recommendedSize) && 
       !filtered.find(f => f.id === p.id)
     );
     
-    // Prioritize Brand and Type in the extra results
     extra.sort((a, b) => {
       const aScore = (brand !== 'None' && a.brand === brand ? 5 : 0) + (type !== 'None' && a.type === type ? 2 : 0);
       const bScore = (brand !== 'None' && b.brand === brand ? 5 : 0) + (type !== 'None' && b.type === type ? 2 : 0);

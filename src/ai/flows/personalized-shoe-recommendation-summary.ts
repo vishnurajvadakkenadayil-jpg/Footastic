@@ -1,6 +1,6 @@
 'use server';
 /**
- * @fileOverview A Genkit flow for generating a personalized overview explaining
+ * @fileOverview A system flow for generating a personalized overview explaining
  * why shoe recommendations are suitable for a user's foot size and style preferences.
  *
  * - personalizeShoeRecommendationSummary - A function that generates the summary.
