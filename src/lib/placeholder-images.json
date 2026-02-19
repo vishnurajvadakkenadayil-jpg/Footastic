@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "app-logo",
+      "description": "Footastic Logo Placeholder",
+      "imageUrl": "https://images.unsplash.com/photo-1664782945503-6a4c7acab1da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmb290cHJpbnQlMjBzaG9lfGVufDB8fHx8MTc3MTQ5MzgwMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "footprint shoe"
+    },
+    {
+      "id": "onboarding-bg",
+      "description": "Foot scanning illustration",
+      "imageUrl": "https://images.unsplash.com/photo-1558188768-3809409dfa94?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmZWV0JTIwZmxvb3J8ZW58MHx8fHwxNzcxNDkzODAyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "feet floor"
+    }
+  ]
 }
