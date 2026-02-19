@@ -45,7 +45,7 @@ export default function ScanWorkflow() {
     brand: "None",
     type: "None",
     color: "None",
-    priceRange: "No limit",
+    priceRange: "Any Price (₹)",
   });
 
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -131,7 +131,7 @@ export default function ScanWorkflow() {
         selectedBrand: preferences.brand === "None" ? undefined : preferences.brand,
         selectedShoeType: preferences.type === "None" ? undefined : preferences.type,
         selectedColor: preferences.color === "None" ? undefined : preferences.color,
-        selectedPriceRange: preferences.priceRange === "No limit" ? undefined : preferences.priceRange,
+        selectedPriceRange: preferences.priceRange === "Any Price (₹)" ? undefined : preferences.priceRange,
         recommendedProducts: results.map(p => ({
           name: p.name,
           brand: p.brand,
@@ -442,7 +442,7 @@ export default function ScanWorkflow() {
                         <SelectValue placeholder="Any Budget" />
                       </SelectTrigger>
                       <SelectContent className="rounded-2xl border-none shadow-2xl">
-                        {["Under ₹2000", "₹2000–₹4000", "₹4000–₹7000", "₹7000–₹12000", "₹12000+", "No limit"].map(p => (
+                        {["Under ₹2000", "₹2000–₹4000", "₹4000–₹7000", "₹7000–₹12000", "₹12000+", "Any Price (₹)"].map(p => (
                           <SelectItem key={p} value={p} className="font-bold py-3">{p}</SelectItem>
                         ))}
                       </SelectContent>

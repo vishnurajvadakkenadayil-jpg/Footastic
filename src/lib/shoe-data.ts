@@ -152,7 +152,7 @@ export const filterProducts = (
     const matchesColor = color === 'None' || product.color.toLowerCase() === color.toLowerCase();
     
     let matchesPrice = true;
-    if (priceRange !== 'No limit') {
+    if (priceRange !== 'Any Price (₹)') {
       const price = product.price;
       if (priceRange === 'Under ₹2000') matchesPrice = price < 2000;
       else if (priceRange === '₹2000–₹4000') matchesPrice = price >= 2000 && price <= 4000;
