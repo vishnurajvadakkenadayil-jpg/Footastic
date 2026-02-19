@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -24,7 +23,6 @@ export default function ScanWorkflow() {
   const [aiSummary, setAiSummary] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
 
-  // Preference state
   const [preferences, setPreferences] = useState({
     brand: "None",
     type: "None",
@@ -57,7 +55,6 @@ export default function ScanWorkflow() {
         context.drawImage(videoRef.current, 0, 0);
         const dataUrl = canvasRef.current.toDataURL("image/jpeg");
         setCapturedImage(dataUrl);
-        // Stop camera
         const stream = videoRef.current.srcObject as MediaStream;
         stream.getTracks().forEach(track => track.stop());
       }
@@ -133,8 +130,6 @@ export default function ScanWorkflow() {
 
   return (
     <div className="max-w-md mx-auto min-h-screen bg-background p-4 flex flex-col gap-6">
-      
-      {/* Header */}
       <header className="flex flex-col items-center text-center pt-6 pb-2">
         <div className="bg-primary p-3 rounded-2xl mb-4 shadow-lg shadow-primary/20">
           <Ruler className="text-white w-8 h-8" />
@@ -143,7 +138,6 @@ export default function ScanWorkflow() {
         <p className="text-muted-foreground mt-1 font-medium">Scan your feet. Find your perfect fit.</p>
       </header>
 
-      {/* Main Flow */}
       <main className="flex-grow">
         {step === "capture" && (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -293,7 +287,7 @@ export default function ScanWorkflow() {
                       <SelectValue placeholder="Select Brand" />
                     </SelectTrigger>
                     <SelectContent>
-                      {["None", "Nike", "Adidas", "Puma", "Skechers", "Reebok", "Sparx", "Campus"].map(b => (
+                      {["None", "Nike", "Adidas", "Puma", "Skechers", "Reebok", "Sparx", "Campus", "Bata"].map(b => (
                         <SelectItem key={b} value={b}>{b}</SelectItem>
                       ))}
                     </SelectContent>
@@ -381,14 +375,14 @@ export default function ScanWorkflow() {
                 <div className="grid grid-cols-1 gap-4">
                   {products.length > 0 ? (
                     products.map((product) => (
-                      <Card key={product.id} className="flex overflow-hidden border-none shadow-md group">
-                        <div className="relative w-1/3 aspect-square bg-muted">
+                      <Card key={product.id} className="flex overflow-hidden border-none shadow-md group h-40">
+                        <div className="relative w-1/3 h-full bg-muted">
                           <Image 
                             src={product.imageURL} 
                             alt={product.name} 
                             fill 
                             className="object-cover group-hover:scale-105 transition-transform"
-                            data-ai-hint={`${product.brand} ${product.type} shoe`}
+                            data-ai-hint={product.imageHint}
                           />
                         </div>
                         <div className="flex-1 p-4 flex flex-col justify-between">
@@ -396,15 +390,15 @@ export default function ScanWorkflow() {
                             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">{product.brand} • {product.type}</p>
                             <h4 className="font-bold text-lg line-clamp-1">{product.name}</h4>
                             <p className="text-secondary font-bold">₹{product.price.toLocaleString()}</p>
-                            <p className="text-xs text-muted-foreground mt-1">Available at {product.storeName}</p>
+                            <p className="text-[10px] text-muted-foreground mt-1">Available at {product.storeName}</p>
                           </div>
                           <Button 
-                            variant="outline" 
+                            variant="default" 
                             size="sm" 
-                            className="mt-2 rounded-lg w-fit"
+                            className="mt-2 rounded-lg w-full bg-primary hover:bg-primary/90"
                             onClick={() => window.open(product.productURL, '_blank')}
                           >
-                            Shop Now <ExternalLink className="ml-1 w-3 h-3" />
+                            Shop on {product.storeName} <ExternalLink className="ml-1 w-3 h-3" />
                           </Button>
                         </div>
                       </Card>
@@ -426,7 +420,6 @@ export default function ScanWorkflow() {
         )}
       </main>
 
-      {/* Footer Branding */}
       <footer className="py-4 text-center">
         <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Powered by Footastic AI</p>
       </footer>
