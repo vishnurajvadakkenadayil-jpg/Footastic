@@ -293,7 +293,7 @@ export default function ScanWorkflow() {
                       <SelectValue placeholder="Select Brand" />
                     </SelectTrigger>
                     <SelectContent>
-                      {["None", "Nike", "Adidas", "Puma", "Skechers"].map(b => (
+                      {["None", "Nike", "Adidas", "Puma", "Skechers", "Reebok", "Sparx", "Campus"].map(b => (
                         <SelectItem key={b} value={b}>{b}</SelectItem>
                       ))}
                     </SelectContent>
@@ -321,7 +321,7 @@ export default function ScanWorkflow() {
                     value={preferences.color}
                     onValueChange={(val) => setPreferences({...preferences, color: val})}
                   >
-                    {["None", "Black", "White", "Blue", "Red", "Multi"].map(c => (
+                    {["None", "Black", "White", "Blue", "Red", "Multi", "Brown", "Grey"].map(c => (
                       <div key={c}>
                         <RadioGroupItem value={c} id={`color-${c}`} className="peer sr-only" />
                         <Label
@@ -388,7 +388,7 @@ export default function ScanWorkflow() {
                             alt={product.name} 
                             fill 
                             className="object-cover group-hover:scale-105 transition-transform"
-                            data-ai-hint="shoe product"
+                            data-ai-hint={`${product.brand} ${product.type} shoe`}
                           />
                         </div>
                         <div className="flex-1 p-4 flex flex-col justify-between">
@@ -404,7 +404,7 @@ export default function ScanWorkflow() {
                             className="mt-2 rounded-lg w-fit"
                             onClick={() => window.open(product.productURL, '_blank')}
                           >
-                            View Product <ExternalLink className="ml-1 w-3 h-3" />
+                            Shop Now <ExternalLink className="ml-1 w-3 h-3" />
                           </Button>
                         </div>
                       </Card>
