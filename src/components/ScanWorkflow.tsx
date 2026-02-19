@@ -572,7 +572,7 @@ export default function ScanWorkflow() {
             </p>
             <div className="w-12 h-[1px] bg-black/20" />
           </div>
-          <p className="text-[10px] text-muted-foreground font-bold opacity-30">© 2024 PRECISION FIT TECHNOLOGY • v2.4.0</p>
+          <p className="text-[10px] text-muted-foreground font-bold opacity-30">vishnu technology 2026</p>
         </footer>
       </div>
     </div>
