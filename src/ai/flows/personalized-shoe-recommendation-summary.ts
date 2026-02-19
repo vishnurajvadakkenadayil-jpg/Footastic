@@ -32,7 +32,7 @@ const PersonalizedShoeRecommendationSummaryInputSchema = z.object({
   selectedPriceRange: z
     .string()
     .optional()
-    .describe('The user-selected price range preference (e.g., "Under ₹2000", "No limit").'),
+    .describe('The user-selected price range preference (e.g., "Under ₹2000", "Any Price (₹)").'),
   recommendedProducts: z
     .array(
       z.object({
