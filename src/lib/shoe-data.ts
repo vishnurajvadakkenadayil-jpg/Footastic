@@ -17,127 +17,124 @@ export type Product = {
 const getPlaceHolder = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || 'https://picsum.photos/seed/shoe/600/600';
 const getHint = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageHint || 'shoe';
 
+// Utility to generate reliable search links
+const getMarketplaceLink = (store: 'Amazon' | 'Flipkart' | 'Myntra', brand: string, name: string) => {
+  const query = encodeURIComponent(`${brand} ${name}`);
+  if (store === 'Amazon') return `https://www.amazon.in/s?k=${query}`;
+  if (store === 'Flipkart') return `https://www.flipkart.com/search?q=${query}`;
+  if (store === 'Myntra') return `https://www.myntra.com/${brand.toLowerCase()}-${name.toLowerCase().replace(/\s+/g, '-')}`;
+  return '#';
+};
+
 export const MOCK_PRODUCTS: Product[] = [
   // NIKE
   {
     id: 'n1',
-    name: 'Nike Air Max 270',
+    name: 'Air Max 270',
     brand: 'Nike',
     type: 'Running',
     color: 'Black',
     availableSizes: ['7', '8', '9', '10', '11', '41', '42', '43', '44'],
     price: 12995,
     imageURL: getPlaceHolder('shoe-nike-air'),
-    imageHint: getHint('shoe-nike-air'),
-    productURL: 'https://www.amazon.in/s?k=Nike+Air+Max+270+Mens',
+    imageHint: 'nike air max black',
+    productURL: getMarketplaceLink('Amazon', 'Nike', 'Air Max 270'),
     storeName: 'Amazon',
   },
   {
     id: 'n2',
-    name: 'Nike Court Vision Low',
+    name: 'Court Vision Low',
     brand: 'Nike',
     type: 'Sneakers',
     color: 'White',
-    availableSizes: ['8', '9', '10', '11', '42', '43', '44'],
+    availableSizes: ['6', '7', '8', '9', '10', '40', '41', '42', '43'],
     price: 5695,
-    imageURL: getPlaceHolder('shoe-nike-air'),
-    imageHint: 'white nike',
-    productURL: 'https://www.myntra.com/nike-court-vision-low',
+    imageURL: 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&q=80&w=600&h=600',
+    imageHint: 'white nike sneakers',
+    productURL: getMarketplaceLink('Myntra', 'Nike', 'Court Vision Low'),
     storeName: 'Myntra',
   },
   // ADIDAS
   {
     id: 'a1',
-    name: 'Adidas Ultraboost Light',
+    name: 'Ultraboost Light',
     brand: 'Adidas',
     type: 'Running',
     color: 'White',
     availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
     price: 18999,
     imageURL: getPlaceHolder('shoe-adidas-ultra'),
-    imageHint: getHint('shoe-adidas-ultra'),
-    productURL: 'https://www.adidas.co.in/ultraboost-light-shoes/HQ6339.html',
-    storeName: 'Adidas Official',
+    imageHint: 'adidas ultraboost white',
+    productURL: getMarketplaceLink('Amazon', 'Adidas', 'Ultraboost Light'),
+    storeName: 'Amazon',
   },
   {
     id: 'a2',
-    name: 'Adidas Stan Smith',
+    name: 'Stan Smith Classic',
     brand: 'Adidas',
     type: 'Sneakers',
     color: 'White',
     availableSizes: ['6', '7', '8', '9', '40', '41', '42'],
     price: 8999,
-    imageURL: getPlaceHolder('shoe-adidas-ultra'),
-    imageHint: 'adidas sneakers',
-    productURL: 'https://www.amazon.in/s?k=Adidas+Stan+Smith+Mens',
-    storeName: 'Amazon',
+    imageURL: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=600&h=600',
+    imageHint: 'adidas stan smith',
+    productURL: getMarketplaceLink('Flipkart', 'Adidas', 'Stan Smith'),
+    storeName: 'Flipkart',
   },
   // PUMA
   {
     id: 'p1',
-    name: 'Puma Suede Classic',
+    name: 'Suede Classic',
     brand: 'Puma',
     type: 'Sneakers',
     color: 'Blue',
     availableSizes: ['8', '9', '10', '42', '43'],
     price: 6999,
     imageURL: getPlaceHolder('shoe-puma-sneaker'),
-    imageHint: getHint('shoe-puma-sneaker'),
-    productURL: 'https://www.flipkart.com/search?q=Puma+Suede+Classic',
-    storeName: 'Flipkart',
+    imageHint: 'blue puma suede',
+    productURL: getMarketplaceLink('Amazon', 'Puma', 'Suede Classic'),
+    storeName: 'Amazon',
   },
-  // LOCAL / BUDGET BRANDS
+  // REEBOK
   {
-    id: 'v1',
-    name: 'Sparx SM-651',
+    id: 'r1',
+    name: 'Club C 85',
+    brand: 'Reebok',
+    type: 'Casual',
+    color: 'White',
+    availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
+    price: 7599,
+    imageURL: 'https://images.unsplash.com/photo-1512374382149-4332c6c021f1?auto=format&fit=crop&q=80&w=600&h=600',
+    imageHint: 'reebok club c',
+    productURL: getMarketplaceLink('Myntra', 'Reebok', 'Club C 85'),
+    storeName: 'Myntra',
+  },
+  // BUDGET BRANDS
+  {
+    id: 's1',
+    name: 'SM-651 Sport',
     brand: 'Sparx',
     type: 'Sports',
-    color: 'Multi',
+    color: 'Blue',
     availableSizes: ['6', '7', '8', '9', '10', '40', '41', '42', '43'],
     price: 1499,
     imageURL: getPlaceHolder('shoe-casual-grey'),
-    imageHint: 'sparx shoes',
-    productURL: 'https://www.amazon.in/s?k=Sparx+Mens+Sports+Shoes',
+    imageHint: 'blue sports shoe',
+    productURL: getMarketplaceLink('Amazon', 'Sparx', 'SM-651'),
     storeName: 'Amazon',
   },
   {
-    id: 'v2',
-    name: 'Bata Formal Derby',
+    id: 'b1',
+    name: 'Formal Derby',
     brand: 'Bata',
     type: 'Formal',
     color: 'Brown',
     availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
     price: 2499,
     imageURL: getPlaceHolder('shoe-formal-brown'),
-    imageHint: getHint('shoe-formal-brown'),
-    productURL: 'https://www.amazon.in/s?k=Bata+Mens+Formal+Shoes',
-    storeName: 'Amazon',
-  },
-  {
-    id: 'v3',
-    name: 'Campus North Running',
-    brand: 'Campus',
-    type: 'Running',
-    color: 'Blue',
-    availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
-    price: 1899,
-    imageURL: getPlaceHolder('shoe-casual-grey'),
-    imageHint: 'campus running',
-    productURL: 'https://www.flipkart.com/search?q=Campus+North+Shoes',
+    imageHint: 'brown leather derby',
+    productURL: getMarketplaceLink('Flipkart', 'Bata', 'Formal Derby'),
     storeName: 'Flipkart',
-  },
-  {
-    id: 'v4',
-    name: 'Red Tape Walking Shoes',
-    brand: 'Red Tape',
-    type: 'Casual',
-    color: 'Grey',
-    availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
-    price: 1699,
-    imageURL: getPlaceHolder('shoe-casual-grey'),
-    imageHint: getHint('shoe-casual-grey'),
-    productURL: 'https://www.myntra.com/red-tape-walking-shoes',
-    storeName: 'Myntra',
   }
 ];
 
@@ -167,27 +164,21 @@ export const filterProducts = (
     return matchesSize && matchesBrand && matchesType && matchesColor && matchesPrice;
   });
 
-  // Guarantee at least 5 results
+  // Ensure at least 5 results by relaxing constraints (starting with size which is critical)
   if (filtered.length < 5) {
-    const fallbackResults = MOCK_PRODUCTS.filter((p) => {
-      const isNew = !filtered.some(f => f.id === p.id);
-      const matchesSize = p.availableSizes.includes(recommendedSize);
-      return isNew && matchesSize;
-    });
-
-    // Sort to prioritize Brand, then Type
-    fallbackResults.sort((a, b) => {
+    const extra = MOCK_PRODUCTS.filter(p => 
+      p.availableSizes.includes(recommendedSize) && 
+      !filtered.find(f => f.id === p.id)
+    );
+    
+    // Prioritize Brand and Type in the extra results
+    extra.sort((a, b) => {
       const aScore = (brand !== 'None' && a.brand === brand ? 5 : 0) + (type !== 'None' && a.type === type ? 2 : 0);
       const bScore = (brand !== 'None' && b.brand === brand ? 5 : 0) + (type !== 'None' && b.type === type ? 2 : 0);
       return bScore - aScore;
     });
 
-    filtered = [...filtered, ...fallbackResults].slice(0, 8);
-  }
-
-  // Final emergency fallback if still under 5 (unlikely with this dataset)
-  if (filtered.length < 5) {
-    filtered = MOCK_PRODUCTS.filter(p => p.availableSizes.includes(recommendedSize)).slice(0, 5);
+    filtered = [...filtered, ...extra].slice(0, 8);
   }
 
   return filtered;

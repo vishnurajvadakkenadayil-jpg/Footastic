@@ -2,45 +2,39 @@
   "placeholderImages": [
     {
       "id": "app-logo",
-      "description": "Footastic Logo Placeholder",
-      "imageUrl": "https://images.unsplash.com/photo-1664782945503-6a4c7acab1da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmb290cHJpbnQlMjBzaG9lfGVufDB8fHx8MTc3MTQ5MzgwMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "footprint shoe"
-    },
-    {
-      "id": "onboarding-bg",
-      "description": "Foot scanning illustration",
-      "imageUrl": "https://images.unsplash.com/photo-1558188768-3809409dfa94?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmZWV0JTIwZmxvb3J8ZW58MHx8fHwxNzcxNDkzODAyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "feet floor"
+      "description": "Footastic Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1664782945503-6a4c7acab1da?auto=format&fit=crop&q=80&w=1080",
+      "imageHint": "footprint logo"
     },
     {
       "id": "shoe-nike-air",
-      "description": "Nike Air Max 270 Black",
+      "description": "Nike Air Max",
       "imageUrl": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=600&h=600",
       "imageHint": "nike air"
     },
     {
       "id": "shoe-adidas-ultra",
-      "description": "Adidas Ultraboost White",
+      "description": "Adidas Ultraboost",
       "imageUrl": "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&q=80&w=600&h=600",
-      "imageHint": "adidas ultraboost"
+      "imageHint": "adidas running"
     },
     {
       "id": "shoe-puma-sneaker",
-      "description": "Puma Suede Blue",
+      "description": "Puma Suede",
       "imageUrl": "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&q=80&w=600&h=600",
-      "imageHint": "puma shoe"
+      "imageHint": "puma sneakers"
     },
     {
       "id": "shoe-formal-brown",
-      "description": "Bata Formal Brown Shoe",
+      "description": "Formal Leather Shoe",
       "imageUrl": "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&q=80&w=600&h=600",
-      "imageHint": "formal shoe"
+      "imageHint": "brown derby"
     },
     {
       "id": "shoe-casual-grey",
-      "description": "Grey Casual Walking Shoe",
+      "description": "Casual Walking Shoe",
       "imageUrl": "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&q=80&w=600&h=600",
-      "imageHint": "casual shoe"
+      "imageHint": "grey sneakers"
     }
   ]
 }
