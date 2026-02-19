@@ -12,91 +12,91 @@ export type Product = {
 };
 
 export const MOCK_PRODUCTS: Product[] = [
-  // NIKE
+  // NIKE - MIX OF OFFICIAL AND MARKETPLACE
   {
     id: 'n1',
-    name: 'Air Max 270',
+    name: 'Nike Air Max 270',
     brand: 'Nike',
     type: 'Running',
     color: 'Black',
     availableSizes: ['7', '8', '9', '10', '11', '41', '42', '43', '44'],
     price: 12995,
-    imageURL: 'https://picsum.photos/seed/shoe-nike-270/400/400',
+    imageURL: 'https://picsum.photos/seed/nike-270/600/600',
     productURL: 'https://www.nike.com/in/t/air-max-270-shoes-V4D79V/AH8050-002',
     storeName: 'Nike Official',
   },
   {
     id: 'n2',
-    name: 'Nike Revolution 6',
+    name: 'Nike Revolution 7',
     brand: 'Nike',
     type: 'Running',
     color: 'Blue',
     availableSizes: ['6', '7', '8', '9', '10', '40', '41', '42', '43'],
     price: 3695,
-    imageURL: 'https://picsum.photos/seed/shoe-nike-rev/400/400',
-    productURL: 'https://www.amazon.in/Nike-Revolution-Next-Nature-Running/dp/B09D8N8P4Z',
+    imageURL: 'https://picsum.photos/seed/nike-rev7/600/600',
+    productURL: 'https://www.amazon.in/s?k=Nike+Revolution+7+Mens+Shoes',
     storeName: 'Amazon',
   },
   {
     id: 'n3',
-    name: 'Nike Court Vision Low',
+    name: 'Nike Court Vision Low Next Nature',
     brand: 'Nike',
     type: 'Sneakers',
     color: 'White',
     availableSizes: ['8', '9', '10', '11', '42', '43', '44'],
     price: 5695,
-    imageURL: 'https://picsum.photos/seed/shoe-nike-court/400/400',
-    productURL: 'https://www.flipkart.com/nike-court-vision-low-sneakers-men/p/itm6d860e7e17c64',
-    storeName: 'Flipkart',
+    imageURL: 'https://picsum.photos/seed/nike-court/600/600',
+    productURL: 'https://www.myntra.com/nike-court-vision',
+    storeName: 'Myntra',
   },
   {
     id: 'n4',
-    name: 'Nike Air Zoom Pegasus',
+    name: 'Nike Downshifter 12',
     brand: 'Nike',
     type: 'Sports',
     color: 'Black',
     availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
-    price: 10495,
-    imageURL: 'https://picsum.photos/seed/shoe-nike-peg/400/400',
-    productURL: 'https://www.myntra.com/shoes/nike/nike-men-black-air-zoom-pegasus-39-running-shoes/18247348/buy',
-    storeName: 'Myntra',
+    price: 4295,
+    imageURL: 'https://picsum.photos/seed/nike-down/600/600',
+    productURL: 'https://www.flipkart.com/search?q=Nike+Downshifter+12',
+    storeName: 'Flipkart',
   },
 
   // ADIDAS
   {
     id: 'a1',
-    name: 'Ultraboost 22',
+    name: 'Adidas Ultraboost Light',
     brand: 'Adidas',
     type: 'Running',
     color: 'White',
     availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
-    price: 17999,
-    imageURL: 'https://picsum.photos/seed/shoe-adidas-ultra/400/400',
-    productURL: 'https://www.adidas.co.in/ultraboost-22-shoes/GZ0127.html',
+    price: 18999,
+    imageURL: 'https://picsum.photos/seed/adidas-ultra/600/600',
+    productURL: 'https://www.adidas.co.in/ultraboost-light-shoes/HQ6339.html',
     storeName: 'Adidas India',
   },
   {
     id: 'a2',
-    name: 'Adidas Stan Smith',
+    name: 'Adidas Stan Smith Primegreen',
     brand: 'Adidas',
     type: 'Sneakers',
     color: 'White',
     availableSizes: ['6', '7', '8', '9', '40', '41', '42'],
     price: 8999,
-    imageURL: 'https://picsum.photos/seed/shoe-adidas-stan/400/400',
-    productURL: 'https://www.amazon.in/Adidas-Originals-Smith-Leather-Sneaker/dp/B00LNO26MC',
+    imageURL: 'https://picsum.photos/seed/adidas-stan/600/600',
+    productURL: 'https://www.amazon.in/s?k=Adidas+Stan+Smith+Mens',
     storeName: 'Amazon',
   },
   {
     id: 'a3',
-    name: 'Adidas Duramo 10',
+    name: 'Adidas Duramo Speed',
     brand: 'Adidas',
     type: 'Running',
     color: 'Black',
     availableSizes: ['7', '8', '9', '10', '11', '41', '42', '43', '44'],
-    price: 5499,
-    imageURL: 'https://picsum.photos/seed/shoe-adidas-duramo/400/400',
-    productURL: 'https://www.flipkart.com/adidas-duramo-10-running-shoes-men/p/itm5e4f4e7e17c64',
+    price: 6599,
+    imageURL: 'https://picsum.photos/seed/adidas-duramo/600/600',
+    productURL: 'https://www.flipkart.com/search?q=Adidas+Duramo+Speed',
     storeName: 'Flipkart',
   },
   {
@@ -107,207 +107,135 @@ export const MOCK_PRODUCTS: Product[] = [
     color: 'White',
     availableSizes: ['8', '9', '10', '42', '43'],
     price: 4599,
-    imageURL: 'https://picsum.photos/seed/shoe-adidas-adv/400/400',
-    productURL: 'https://www.ajio.com/adidas-men-advantage-base-low-top-lace-up-sneakers/p/460831633_white',
+    imageURL: 'https://picsum.photos/seed/adidas-adv/600/600',
+    productURL: 'https://www.ajio.com/search/?text=Adidas%20Advantage%20Base',
     storeName: 'Ajio',
   },
 
   // PUMA
   {
     id: 'p1',
-    name: 'Classic Suede',
+    name: 'Puma Suede Classic XXI',
     brand: 'Puma',
     type: 'Sneakers',
     color: 'Blue',
     availableSizes: ['8', '9', '10', '42', '43'],
-    price: 5999,
-    imageURL: 'https://picsum.photos/seed/shoe-puma-suede/400/400',
+    price: 6999,
+    imageURL: 'https://picsum.photos/seed/puma-suede/600/600',
     productURL: 'https://in.puma.com/in/en/pd/suede-classic-xxi-unisex-sneakers/374915.html',
     storeName: 'Puma Store',
   },
   {
     id: 'p2',
-    name: 'Puma Comet 2 Alt',
+    name: 'Puma Softride Remi',
     brand: 'Puma',
     type: 'Running',
     color: 'Red',
     availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
-    price: 4200,
-    imageURL: 'https://picsum.photos/seed/shoe-puma-comet/400/400',
-    productURL: 'https://www.amazon.in/Puma-Comet-Alt-Beta-Running/dp/B08L7V5V5V',
+    price: 4999,
+    imageURL: 'https://picsum.photos/seed/puma-soft/600/600',
+    productURL: 'https://www.amazon.in/s?k=Puma+Softride+Mens',
     storeName: 'Amazon',
   },
   {
     id: 'p3',
-    name: 'Puma Smash v2',
+    name: 'Puma Smashic Sneakers',
     brand: 'Puma',
     type: 'Sneakers',
     color: 'Black',
     availableSizes: ['6', '7', '8', '9', '10', '40', '41', '42', '43'],
-    price: 3499,
-    imageURL: 'https://picsum.photos/seed/shoe-puma-smash/400/400',
-    productURL: 'https://www.flipkart.com/puma-smash-v2-sneakers-men/p/itm6d860e7e17c64',
+    price: 3999,
+    imageURL: 'https://picsum.photos/seed/puma-smash/600/600',
+    productURL: 'https://www.flipkart.com/search?q=Puma+Smashic',
     storeName: 'Flipkart',
-  },
-  {
-    id: 'p4',
-    name: 'Puma Wired Run',
-    brand: 'Puma',
-    type: 'Sports',
-    color: 'Blue',
-    availableSizes: ['8', '9', '10', '42', '43'],
-    price: 2999,
-    imageURL: 'https://picsum.photos/seed/shoe-puma-wired/400/400',
-    productURL: 'https://www.myntra.com/shoes/puma/puma-men-blue-wired-run-shoes/111111/buy',
-    storeName: 'Myntra',
   },
 
   // SKECHERS
   {
     id: 's1',
-    name: 'GoWalk Arch Fit',
+    name: 'Skechers GoWalk Arch Fit',
     brand: 'Skechers',
     type: 'Casual',
-    color: 'Multi',
+    color: 'Blue',
     availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
-    price: 6499,
-    imageURL: 'https://picsum.photos/seed/shoe-skech-gowalk/400/400',
-    productURL: 'https://www.skechers.in/gowalk-arch-fit---iconic/216118-NVY.html',
+    price: 7499,
+    imageURL: 'https://picsum.photos/seed/skech-gowalk/600/600',
+    productURL: 'https://www.skechers.in/s?q=GoWalk+Arch+Fit',
     storeName: 'Skechers Direct',
   },
   {
     id: 's2',
-    name: 'Skechers D-Lites',
+    name: 'Skechers D-Lites 4.0',
     brand: 'Skechers',
     type: 'Sneakers',
     color: 'White',
     availableSizes: ['6', '7', '8', '9', '40', '41', '42'],
-    price: 7999,
-    imageURL: 'https://picsum.photos/seed/shoe-skech-dlites/400/400',
-    productURL: 'https://www.amazon.in/Skechers-Lites-Biggest-Fan-Sneaker/dp/B00L2L4F5E',
-    storeName: 'Amazon',
-  },
-
-  // RETAILER SPECIFIC / VARIOUS BRANDS
-  {
-    id: 'v1',
-    name: 'Red Tape Walking Shoes',
-    brand: 'Red Tape',
-    type: 'Running',
-    color: 'Black',
-    availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
-    price: 1499,
-    imageURL: 'https://picsum.photos/seed/shoe-redtape-walk/400/400',
-    productURL: 'https://www.myntra.com/shoes/red-tape/red-tape-men-black-walking-shoes/123456/buy',
+    price: 8999,
+    imageURL: 'https://picsum.photos/seed/skech-dlites/600/600',
+    productURL: 'https://www.myntra.com/skechers-dlites',
     storeName: 'Myntra',
   },
+
+  // LOCAL / BUDGET BRANDS
   {
-    id: 'v2',
-    name: 'Sparx Sports Pro',
+    id: 'v1',
+    name: 'Sparx SM-651 Sports Shoes',
     brand: 'Sparx',
     type: 'Sports',
     color: 'Multi',
     availableSizes: ['6', '7', '8', '9', '10', '40', '41', '42', '43'],
-    price: 1299,
-    imageURL: 'https://picsum.photos/seed/shoe-sparx-pro/400/400',
-    productURL: 'https://www.amazon.in/Sparx-Running-Shoes-Mens/s?k=sparx+running+shoes+for+men',
+    price: 1499,
+    imageURL: 'https://picsum.photos/seed/sparx-sports/600/600',
+    productURL: 'https://www.amazon.in/s?k=Sparx+Mens+Sports+Shoes',
     storeName: 'Amazon',
   },
   {
-    id: 'v3',
-    name: 'Campus North Running',
+    id: 'v2',
+    name: 'Campus North Running Shoes',
     brand: 'Campus',
     type: 'Running',
     color: 'Blue',
     availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
-    price: 1199,
-    imageURL: 'https://picsum.photos/seed/shoe-campus-north/400/400',
-    productURL: 'https://www.flipkart.com/campus-north-running-shoes-men/p/itm5e4f4e7e17c64',
+    price: 1899,
+    imageURL: 'https://picsum.photos/seed/campus-run/600/600',
+    productURL: 'https://www.flipkart.com/search?q=Campus+North+Shoes',
     storeName: 'Flipkart',
   },
   {
+    id: 'v3',
+    name: 'Red Tape Walking Shoes',
+    brand: 'Red Tape',
+    type: 'Casual',
+    color: 'Grey',
+    availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
+    price: 1699,
+    imageURL: 'https://picsum.photos/seed/redtape-walk/600/600',
+    productURL: 'https://www.myntra.com/red-tape-walking-shoes',
+    storeName: 'Myntra',
+  },
+  {
     id: 'v4',
-    name: 'Bata Formal Derby',
+    name: 'Bata Formal Derby Shoes',
     brand: 'Bata',
     type: 'Formal',
     color: 'Brown',
     availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
-    price: 1899,
-    imageURL: 'https://picsum.photos/seed/shoe-bata-formal/400/400',
-    productURL: 'https://www.amazon.in/Bata-Mens-Formal-Shoes/b?node=1983578031',
+    price: 2499,
+    imageURL: 'https://picsum.photos/seed/bata-formal/600/600',
+    productURL: 'https://www.amazon.in/s?k=Bata+Mens+Formal+Shoes',
     storeName: 'Amazon',
   },
   {
     id: 'v5',
-    name: 'Reebok Stratos',
-    brand: 'Reebok',
-    type: 'Running',
-    color: 'Black',
-    availableSizes: ['8', '9', '10', '42', '43'],
-    price: 2499,
-    imageURL: 'https://picsum.photos/seed/shoe-reebok-stratos/400/400',
-    productURL: 'https://www.ajio.com/reebok-men-stratos-running-shoes/p/460712345',
-    storeName: 'Ajio',
-  },
-  {
-    id: 'v6',
-    name: 'Asics Gel-Contend',
-    brand: 'Asics',
-    type: 'Running',
-    color: 'Blue',
-    availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
-    price: 4999,
-    imageURL: 'https://picsum.photos/seed/shoe-asics-gel/400/400',
-    productURL: 'https://www.tatacliq.com/asics-men-blue-running-shoes/p-mp000000012345',
-    storeName: 'Tata CLiQ',
-  },
-  {
-    id: 'v7',
-    name: 'Woodland Casual Boots',
-    brand: 'Woodland',
-    type: 'Casual',
-    color: 'Brown',
-    availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
-    price: 3995,
-    imageURL: 'https://picsum.photos/seed/shoe-woodland-boot/400/400',
-    productURL: 'https://www.myntra.com/woodland-shoes',
-    storeName: 'Myntra',
-  },
-  {
-    id: 'v8',
-    name: 'New Balance 574',
-    brand: 'New Balance',
-    type: 'Sneakers',
-    color: 'Grey',
-    availableSizes: ['8', '9', '10', '42', '43'],
-    price: 7999,
-    imageURL: 'https://picsum.photos/seed/shoe-nb-574/400/400',
-    productURL: 'https://www.ajio.com/new-balance-men-574-lace-up-sneakers/p/460567890',
-    storeName: 'Ajio',
-  },
-  {
-    id: 'v9',
-    name: 'Lotto Sports Fit',
-    brand: 'Lotto',
-    type: 'Sports',
-    color: 'Red',
-    availableSizes: ['7', '8', '9', '41', '42'],
-    price: 1599,
-    imageURL: 'https://picsum.photos/seed/shoe-lotto-sports/400/400',
-    productURL: 'https://www.flipkart.com/lotto-shoes',
-    storeName: 'Flipkart',
-  },
-  {
-    id: 'v10',
     name: 'Mochi Leather Oxfords',
     brand: 'Mochi',
     type: 'Formal',
     color: 'Black',
     availableSizes: ['8', '9', '10', '42', '43'],
-    price: 2990,
-    imageURL: 'https://picsum.photos/seed/shoe-mochi-formal/400/400',
-    productURL: 'https://www.amazon.in/Mochi-Mens-Formal-Shoes/b?node=1983578031',
-    storeName: 'Amazon',
+    price: 3490,
+    imageURL: 'https://picsum.photos/seed/mochi-leather/600/600',
+    productURL: 'https://www.myntra.com/mochi-formal-shoes',
+    storeName: 'Myntra',
   }
 ];
 
@@ -318,12 +246,12 @@ export const filterProducts = (
   color: string,
   priceRange: string
 ) => {
-  // 1. Initial filtered list based on strict criteria
+  // 1. Filter based on user preferences
   let filtered = MOCK_PRODUCTS.filter((product) => {
     const matchesSize = product.availableSizes.includes(recommendedSize);
-    const matchesBrand = brand === 'None' || product.brand === brand;
-    const matchesType = type === 'None' || product.type === type;
-    const matchesColor = color === 'None' || product.color === color;
+    const matchesBrand = brand === 'None' || product.brand.toLowerCase() === brand.toLowerCase();
+    const matchesType = type === 'None' || product.type.toLowerCase() === type.toLowerCase();
+    const matchesColor = color === 'None' || product.color.toLowerCase() === color.toLowerCase();
     
     let matchesPrice = true;
     if (priceRange !== 'No limit') {
@@ -339,31 +267,30 @@ export const filterProducts = (
   });
 
   // 2. Fallback Mechanism: Ensure at least 5 matches
-  // If we have fewer than 5 results, we progressively relax constraints
+  // If we have fewer than 5 results, we progressively relax constraints starting with Color and Brand
   if (filtered.length < 5) {
-    const additionalResults = MOCK_PRODUCTS.filter((product) => {
+    const fallbackResults = MOCK_PRODUCTS.filter((product) => {
       // Must always match size for it to be a valid recommendation
       const matchesSize = product.availableSizes.includes(recommendedSize);
-      // Avoid duplicates already in the list
+      // Avoid duplicates
       const isNew = !filtered.find(f => f.id === product.id);
-      
-      // Check if it matches at least one of the preferences or is a high-quality match
-      const partiallyMatches = 
-        (brand !== 'None' && product.brand === brand) || 
-        (type !== 'None' && product.type === type);
-
       return matchesSize && isNew;
     });
 
-    // Sort additional results to prioritize "partial matches" first
-    additionalResults.sort((a, b) => {
-      const aMatches = (brand !== 'None' && a.brand === brand ? 1 : 0) + (type !== 'None' && a.type === type ? 1 : 0);
-      const bMatches = (brand !== 'None' && b.brand === brand ? 1 : 0) + (type !== 'None' && b.type === type ? 1 : 0);
-      return bMatches - aMatches;
+    // Sort fallbacks to prioritize brand or type matches
+    fallbackResults.sort((a, b) => {
+      const aScore = (brand !== 'None' && a.brand === brand ? 2 : 0) + (type !== 'None' && a.type === type ? 1 : 0);
+      const bScore = (brand !== 'None' && b.brand === brand ? 2 : 0) + (type !== 'None' && b.type === type ? 1 : 0);
+      return bScore - aScore;
     });
 
-    // Add just enough to reach at least 5
-    filtered = [...filtered, ...additionalResults].slice(0, Math.max(5, filtered.length));
+    filtered = [...filtered, ...fallbackResults].slice(0, 8); // Show up to 8 top matches
+  }
+
+  // Final check to ensure we have at least 5 items from the catalog if possible
+  if (filtered.length < 5) {
+      const allForSize = MOCK_PRODUCTS.filter(p => p.availableSizes.includes(recommendedSize));
+      filtered = allForSize.slice(0, 5);
   }
 
   return filtered;
