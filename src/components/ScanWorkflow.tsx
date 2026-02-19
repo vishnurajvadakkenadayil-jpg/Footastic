@@ -160,9 +160,11 @@ export default function ScanWorkflow() {
         {/* Header */}
         <header className="px-6 pt-10 pb-6 flex flex-col items-center text-center">
           <div className="relative mb-4 group">
-            <div className="absolute inset-0 bg-primary/30 rounded-3xl blur-xl group-hover:blur-2xl transition-all" />
-            <div className="relative bg-gradient-to-br from-primary to-secondary p-3.5 rounded-2xl shadow-2xl">
-              <Ruler className="text-white w-7 h-7" />
+            {/* Multi-layered glow logo */}
+            <div className="absolute inset-0 bg-primary/20 rounded-3xl blur-2xl group-hover:blur-3xl transition-all" />
+            <div className="absolute inset-0 bg-secondary/10 rounded-3xl blur-xl rotate-12" />
+            <div className="relative bg-gradient-to-br from-primary via-primary to-secondary p-4 rounded-[1.5rem] shadow-[0_20px_40px_rgba(var(--primary),0.3)] border border-white/20">
+              <Footprints className="text-white w-8 h-8" strokeWidth={2.5} />
             </div>
           </div>
           <h1 className="text-4xl font-black text-foreground font-headline tracking-tighter leading-none mb-2">
