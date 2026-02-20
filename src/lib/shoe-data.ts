@@ -17,12 +17,16 @@ export type Product = {
 const getPlaceHolder = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || 'https://picsum.photos/seed/shoe/600/600';
 const getHint = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageHint || 'shoe';
 
-// Utility to generate reliable search links
-const getMarketplaceLink = (store: 'Amazon' | 'Flipkart' | 'Myntra', brand: string, name: string) => {
-  const query = encodeURIComponent(`${brand} ${name}`);
+/**
+ * Generates a robust search-based link for major marketplaces.
+ * Including color and size in the query significantly improves search accuracy.
+ */
+const constructMarketplaceLink = (store: string, brand: string, name: string, color: string, size: string) => {
+  const query = encodeURIComponent(`${brand} ${name} ${color} shoe size ${size}`);
   if (store === 'Amazon') return `https://www.amazon.in/s?k=${query}`;
   if (store === 'Flipkart') return `https://www.flipkart.com/search?q=${query}`;
   if (store === 'Myntra') return `https://www.myntra.com/search?q=${query}`;
+  if (store === 'Ajio') return `https://www.ajio.com/search/?text=${query}`;
   return '#';
 };
 
@@ -38,7 +42,7 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 12995,
     imageURL: getPlaceHolder('shoe-nike-air'),
     imageHint: getHint('shoe-nike-air'),
-    productURL: getMarketplaceLink('Amazon', 'Nike', 'Air Max 270'),
+    productURL: '', // Generated dynamically
     storeName: 'Amazon',
   },
   {
@@ -51,7 +55,7 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 5695,
     imageURL: getPlaceHolder('shoe-nike-vision'),
     imageHint: getHint('shoe-nike-vision'),
-    productURL: getMarketplaceLink('Myntra', 'Nike', 'Court Vision Low'),
+    productURL: '', 
     storeName: 'Myntra',
   },
   // ADIDAS
@@ -65,7 +69,7 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 18999,
     imageURL: getPlaceHolder('shoe-adidas-ultra'),
     imageHint: getHint('shoe-adidas-ultra'),
-    productURL: getMarketplaceLink('Amazon', 'Adidas', 'Ultraboost Light'),
+    productURL: '',
     storeName: 'Amazon',
   },
   {
@@ -78,7 +82,7 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 8999,
     imageURL: getPlaceHolder('shoe-adidas-stan'),
     imageHint: getHint('shoe-adidas-stan'),
-    productURL: getMarketplaceLink('Flipkart', 'Adidas', 'Stan Smith'),
+    productURL: '',
     storeName: 'Flipkart',
   },
   // PUMA
@@ -92,8 +96,8 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 6999,
     imageURL: getPlaceHolder('shoe-puma-classic'),
     imageHint: getHint('shoe-puma-classic'),
-    productURL: getMarketplaceLink('Amazon', 'Puma', 'Suede Classic'),
-    storeName: 'Amazon',
+    productURL: '',
+    storeName: 'Ajio',
   },
   // REEBOK
   {
@@ -106,7 +110,7 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 7599,
     imageURL: getPlaceHolder('shoe-reebok-club'),
     imageHint: getHint('shoe-reebok-club'),
-    productURL: getMarketplaceLink('Myntra', 'Reebok', 'Club C 85'),
+    productURL: '',
     storeName: 'Myntra',
   },
   // BUDGET BRANDS
@@ -120,7 +124,7 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1499,
     imageURL: getPlaceHolder('shoe-casual-walking'),
     imageHint: getHint('shoe-casual-walking'),
-    productURL: getMarketplaceLink('Amazon', 'Sparx', 'SM-651'),
+    productURL: '',
     storeName: 'Amazon',
   },
   {
@@ -133,7 +137,7 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 2499,
     imageURL: getPlaceHolder('shoe-formal-brown'),
     imageHint: getHint('shoe-formal-brown'),
-    productURL: getMarketplaceLink('Flipkart', 'Bata', 'Formal Derby'),
+    productURL: '',
     storeName: 'Flipkart',
   }
 ];
@@ -145,6 +149,7 @@ export const filterProducts = (
   color: string,
   priceRange: string
 ) => {
+  // Step 1: Filter based on preferences and size availability
   let filtered = MOCK_PRODUCTS.filter((product) => {
     const matchesSize = product.availableSizes.includes(recommendedSize);
     const matchesBrand = brand === 'None' || product.brand.toLowerCase() === brand.toLowerCase();
@@ -164,7 +169,7 @@ export const filterProducts = (
     return matchesSize && matchesBrand && matchesType && matchesColor && matchesPrice;
   });
 
-  // Ensure at least 5 results by relaxing constraints
+  // Step 2: Ensure at least 5 results by relaxing style constraints but KEEPING size constraint
   if (filtered.length < 5) {
     const extra = MOCK_PRODUCTS.filter(p => 
       p.availableSizes.includes(recommendedSize) && 
@@ -177,8 +182,18 @@ export const filterProducts = (
       return bScore - aScore;
     });
 
-    filtered = [...filtered, ...extra].slice(0, 8);
+    filtered = [...filtered, ...extra].slice(0, 10);
   }
 
-  return filtered;
+  // Step 3: Dynamically generate the correct marketplace search links with the user's size
+  return filtered.map(product => ({
+    ...product,
+    productURL: constructMarketplaceLink(
+      product.storeName,
+      product.brand,
+      product.name,
+      product.color,
+      recommendedSize
+    )
+  }));
 };
