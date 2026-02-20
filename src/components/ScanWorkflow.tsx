@@ -180,7 +180,7 @@ export default function ScanWorkflow() {
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-8 duration-700">
               <Card className="border-none shadow-[0_20px_50px_rgba(0,0,0,0.1)] bg-white/70 backdrop-blur-xl overflow-hidden rounded-[2.5rem]">
                 <CardHeader className="pb-4 pt-8 text-center">
-                  <CardTitle className="text-2xl font-black tracking-tight">Step 1: Calibration</CardTitle>
+                  <CardTitle className="text-2xl font-black tracking-tight">Step 1: Finding Your Foot Size</CardTitle>
                   <CardDescription className="text-sm font-bold text-muted-foreground/70">
                     A professional scan begins with a clear image.
                   </CardDescription>
