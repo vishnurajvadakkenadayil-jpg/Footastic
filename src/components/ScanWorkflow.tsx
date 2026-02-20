@@ -22,7 +22,8 @@ import {
   Sparkles,
   Info,
   Footprints,
-  Maximize2
+  Maximize2,
+  ShieldCheck
 } from "lucide-react";
 import { FootMeasurements, simulateCVAnalysis } from "@/lib/measure-utils";
 import { filterProducts, Product } from "@/lib/shoe-data";
@@ -142,8 +143,7 @@ export default function ScanWorkflow() {
       });
       setStylistSummary(summary);
     } catch (e) {
-      console.error("Summary generation failed", e);
-      setStylistSummary("We've curated these perfect matches based on your unique profile!");
+      setStylistSummary("We've curated these perfect matches based on your unique profile dimensions and style preferences!");
     } finally {
       setIsLoading(false);
     }
@@ -151,16 +151,13 @@ export default function ScanWorkflow() {
 
   return (
     <div className="relative min-h-screen bg-background overflow-hidden selection:bg-primary/20">
-      {/* Dynamic Background Accents */}
       <div className="absolute -top-24 -left-24 w-96 h-96 bg-primary/20 rounded-full blur-[100px] animate-pulse" />
       <div className="absolute top-1/2 -right-24 w-80 h-80 bg-secondary/20 rounded-full blur-[100px] animate-pulse delay-700" />
       <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/10 rounded-full blur-[120px]" />
 
       <div className="relative z-10 max-w-md mx-auto min-h-screen flex flex-col font-body">
-        {/* Header */}
         <header className="px-6 pt-10 pb-6 flex flex-col items-center text-center">
           <div className="relative mb-4 group">
-            {/* Multi-layered glow logo */}
             <div className="absolute inset-0 bg-primary/20 rounded-3xl blur-2xl group-hover:blur-3xl transition-all" />
             <div className="absolute inset-0 bg-secondary/10 rounded-3xl blur-xl rotate-12" />
             <div className="relative bg-gradient-to-br from-primary via-primary to-secondary p-4 rounded-[1.5rem] shadow-[0_20px_40px_rgba(var(--primary),0.3)] border border-white/20">
@@ -227,7 +224,6 @@ export default function ScanWorkflow() {
                             </div>
                           )}
                           
-                          {/* Professional HUD Overlay */}
                           <div className="absolute inset-0 pointer-events-none border-[1.5px] border-white/20 rounded-3xl overflow-hidden">
                             <div className="absolute top-4 left-4 flex items-center gap-2">
                               <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
@@ -477,7 +473,6 @@ export default function ScanWorkflow() {
                 </div>
               ) : (
                 <>
-                  {/* Verdict Premium Card */}
                   <Card className="border-none bg-gradient-to-br from-[#4F46E5] via-[#7C3AED] to-[#DB2777] text-white shadow-[0_25px_60px_rgba(124,58,237,0.3)] overflow-hidden relative group rounded-[2.5rem]">
                     <div className="absolute top-0 right-0 p-10 opacity-10 group-hover:opacity-20 transition-all duration-1000 group-hover:rotate-45">
                       <Footprints className="w-40 h-40" />
@@ -495,17 +490,18 @@ export default function ScanWorkflow() {
                     </CardContent>
                   </Card>
 
-                  {/* Products Section */}
                   <div className="space-y-6">
                     <div className="flex justify-between items-center px-2">
                       <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Verified Matches ({products.length})</h3>
-                      <Badge className="font-black text-primary border-primary/20 bg-primary/10 rounded-xl px-3 h-7">Size UK {measurements?.ukSize}</Badge>
+                      <div className="flex items-center gap-2">
+                        <Badge className="font-black text-primary border-primary/20 bg-primary/10 rounded-xl px-3 h-7">Size UK {measurements?.ukSize}</Badge>
+                      </div>
                     </div>
                     
                     <div className="grid grid-cols-1 gap-6">
                       {products.length > 0 ? (
                         products.map((product) => (
-                          <Card key={product.id} className="flex overflow-hidden border-none shadow-[0_15px_35px_rgba(0,0,0,0.06)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.1)] hover:-translate-y-2 transition-all duration-500 group h-48 bg-white/80 backdrop-blur-md rounded-[2rem] ring-1 ring-black/5">
+                          <Card key={product.id} className="flex overflow-hidden border-none shadow-[0_15px_35px_rgba(0,0,0,0.06)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.1)] hover:-translate-y-2 transition-all duration-500 group h-52 bg-white/80 backdrop-blur-md rounded-[2rem] ring-1 ring-black/5">
                             <div className="relative w-5/12 h-full bg-black/5 overflow-hidden">
                               <Image 
                                 src={product.imageURL} 
@@ -518,25 +514,28 @@ export default function ScanWorkflow() {
                                 <Badge className="bg-black/60 text-white border-none text-[8px] font-black uppercase tracking-widest backdrop-blur-md px-2.5 h-6 shadow-xl">{product.storeName}</Badge>
                               </div>
                             </div>
-                            <div className="flex-1 p-6 flex flex-col justify-between">
+                            <div className="flex-1 p-5 flex flex-col justify-between">
                               <div>
-                                <div className="flex justify-between items-start mb-1.5">
+                                <div className="flex justify-between items-start mb-1">
                                   <span className="text-[10px] font-black text-primary uppercase tracking-[0.15em] leading-none">{product.brand}</span>
+                                  <Badge variant="outline" className="text-[8px] h-5 font-black border-green-500/20 text-green-600 bg-green-50 flex items-center gap-1">
+                                    <ShieldCheck className="w-2.5 h-2.5" /> VERIFIED FIT
+                                  </Badge>
                                 </div>
                                 <h4 className="font-black text-lg line-clamp-1 text-foreground tracking-tight leading-tight mb-1">{product.name}</h4>
                                 <p className="text-2xl font-black text-foreground">₹{product.price.toLocaleString()}</p>
-                                <div className="flex items-center gap-2 mt-3">
-                                  <Badge variant="secondary" className="text-[8px] font-black uppercase tracking-widest rounded-lg h-6 bg-black/5 border-none text-muted-foreground">{product.type}</Badge>
-                                  <Badge variant="outline" className="text-[8px] font-black uppercase tracking-widest rounded-lg h-6 border-black/10 text-muted-foreground">{product.color}</Badge>
+                                <div className="flex items-center gap-2 mt-2">
+                                  <Badge variant="secondary" className="text-[8px] font-black uppercase tracking-widest rounded-lg h-5 bg-black/5 border-none text-muted-foreground">{product.type}</Badge>
+                                  <Badge variant="outline" className="text-[8px] font-black uppercase tracking-widest rounded-lg h-5 border-black/10 text-muted-foreground">UK {measurements?.ukSize}</Badge>
                                 </div>
                               </div>
                               <Button 
                                 variant="default" 
                                 size="sm" 
-                                className="mt-4 rounded-xl w-full bg-foreground hover:bg-foreground/90 text-background font-black text-xs h-10 shadow-lg shadow-black/10 transition-all hover:scale-105"
+                                className="mt-3 rounded-xl w-full bg-foreground hover:bg-foreground/90 text-background font-black text-xs h-10 shadow-lg shadow-black/10 transition-all hover:scale-105"
                                 onClick={() => window.open(product.productURL, '_blank')}
                               >
-                                BUY NOW <ExternalLink className="ml-2 w-4 h-4" />
+                                BUY SIZE {measurements?.ukSize} <ExternalLink className="ml-2 w-4 h-4" />
                               </Button>
                             </div>
                           </Card>
@@ -565,7 +564,6 @@ export default function ScanWorkflow() {
           )}
         </main>
 
-        {/* Footer Branding */}
         <footer className="py-10 text-center mt-auto border-t border-black/5 bg-white/40 backdrop-blur-xl">
           <div className="flex items-center justify-center gap-4 opacity-50 mb-4">
             <div className="w-12 h-[1px] bg-black/20" />

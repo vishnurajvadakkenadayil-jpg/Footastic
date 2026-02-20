@@ -19,10 +19,11 @@ const getHint = (id: string) => PlaceHolderImages.find(img => img.id === id)?.im
 
 /**
  * Generates a robust search-based link for major marketplaces.
- * Including color and size in the query significantly improves search accuracy.
+ * Including 'UK' prefix and specific descriptors ensures the marketplace 
+ * landing page is as relevant as possible to the user's scan.
  */
 const constructMarketplaceLink = (store: string, brand: string, name: string, color: string, size: string) => {
-  const query = encodeURIComponent(`${brand} ${name} ${color} shoe size ${size}`);
+  const query = encodeURIComponent(`${brand} ${name} ${color} shoes size UK ${size}`);
   if (store === 'Amazon') return `https://www.amazon.in/s?k=${query}`;
   if (store === 'Flipkart') return `https://www.flipkart.com/search?q=${query}`;
   if (store === 'Myntra') return `https://www.myntra.com/search?q=${query}`;
@@ -31,18 +32,17 @@ const constructMarketplaceLink = (store: string, brand: string, name: string, co
 };
 
 export const MOCK_PRODUCTS: Product[] = [
-  // NIKE
   {
     id: 'n1',
     name: 'Air Max 270',
     brand: 'Nike',
     type: 'Running',
     color: 'Black',
-    availableSizes: ['7', '8', '9', '10', '11', '41', '42', '43', '44'],
+    availableSizes: ['7', '8', '9', '10', '11'],
     price: 12995,
     imageURL: getPlaceHolder('shoe-nike-air'),
     imageHint: getHint('shoe-nike-air'),
-    productURL: '', // Generated dynamically
+    productURL: '',
     storeName: 'Amazon',
   },
   {
@@ -51,21 +51,20 @@ export const MOCK_PRODUCTS: Product[] = [
     brand: 'Nike',
     type: 'Sneakers',
     color: 'White',
-    availableSizes: ['6', '7', '8', '9', '10', '40', '41', '42', '43'],
+    availableSizes: ['6', '7', '8', '9', '10'],
     price: 5695,
     imageURL: getPlaceHolder('shoe-nike-vision'),
     imageHint: getHint('shoe-nike-vision'),
     productURL: '', 
     storeName: 'Myntra',
   },
-  // ADIDAS
   {
     id: 'a1',
     name: 'Ultraboost Light',
     brand: 'Adidas',
     type: 'Running',
     color: 'White',
-    availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
+    availableSizes: ['7', '8', '9', '10'],
     price: 18999,
     imageURL: getPlaceHolder('shoe-adidas-ultra'),
     imageHint: getHint('shoe-adidas-ultra'),
@@ -78,49 +77,46 @@ export const MOCK_PRODUCTS: Product[] = [
     brand: 'Adidas',
     type: 'Sneakers',
     color: 'White',
-    availableSizes: ['6', '7', '8', '9', '40', '41', '42'],
+    availableSizes: ['6', '7', '8', '9'],
     price: 8999,
     imageURL: getPlaceHolder('shoe-adidas-stan'),
     imageHint: getHint('shoe-adidas-stan'),
     productURL: '',
     storeName: 'Flipkart',
   },
-  // PUMA
   {
     id: 'p1',
     name: 'Suede Classic',
     brand: 'Puma',
     type: 'Sneakers',
     color: 'Blue',
-    availableSizes: ['8', '9', '10', '42', '43'],
+    availableSizes: ['6', '7', '8', '9', '10'],
     price: 6999,
     imageURL: getPlaceHolder('shoe-puma-classic'),
     imageHint: getHint('shoe-puma-classic'),
     productURL: '',
     storeName: 'Ajio',
   },
-  // REEBOK
   {
     id: 'r1',
     name: 'Club C 85',
     brand: 'Reebok',
     type: 'Casual',
     color: 'White',
-    availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
+    availableSizes: ['7', '8', '9', '10'],
     price: 7599,
     imageURL: getPlaceHolder('shoe-reebok-club'),
     imageHint: getHint('shoe-reebok-club'),
     productURL: '',
     storeName: 'Myntra',
   },
-  // BUDGET BRANDS
   {
     id: 's1',
     name: 'SM-651 Sport',
     brand: 'Sparx',
     type: 'Sports',
     color: 'Blue',
-    availableSizes: ['6', '7', '8', '9', '10', '40', '41', '42', '43'],
+    availableSizes: ['6', '7', '8', '9', '10'],
     price: 1499,
     imageURL: getPlaceHolder('shoe-casual-walking'),
     imageHint: getHint('shoe-casual-walking'),
@@ -133,7 +129,7 @@ export const MOCK_PRODUCTS: Product[] = [
     brand: 'Bata',
     type: 'Formal',
     color: 'Brown',
-    availableSizes: ['7', '8', '9', '10', '41', '42', '43'],
+    availableSizes: ['7', '8', '9', '10'],
     price: 2499,
     imageURL: getPlaceHolder('shoe-formal-brown'),
     imageHint: getHint('shoe-formal-brown'),
@@ -149,8 +145,8 @@ export const filterProducts = (
   color: string,
   priceRange: string
 ) => {
-  // Step 1: Filter based on preferences and size availability
   let filtered = MOCK_PRODUCTS.filter((product) => {
+    // We STRICTLY maintain the size filter as the core problem solver
     const matchesSize = product.availableSizes.includes(recommendedSize);
     const matchesBrand = brand === 'None' || product.brand.toLowerCase() === brand.toLowerCase();
     const matchesType = type === 'None' || product.type.toLowerCase() === type.toLowerCase();
@@ -169,7 +165,7 @@ export const filterProducts = (
     return matchesSize && matchesBrand && matchesType && matchesColor && matchesPrice;
   });
 
-  // Step 2: Ensure at least 5 results by relaxing style constraints but KEEPING size constraint
+  // Ensure 5 results by relaxing style but KEEPING the size constraint
   if (filtered.length < 5) {
     const extra = MOCK_PRODUCTS.filter(p => 
       p.availableSizes.includes(recommendedSize) && 
@@ -182,10 +178,9 @@ export const filterProducts = (
       return bScore - aScore;
     });
 
-    filtered = [...filtered, ...extra].slice(0, 10);
+    filtered = [...filtered, ...extra].slice(0, 8);
   }
 
-  // Step 3: Dynamically generate the correct marketplace search links with the user's size
   return filtered.map(product => ({
     ...product,
     productURL: constructMarketplaceLink(
